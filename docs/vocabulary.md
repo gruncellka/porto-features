@@ -50,6 +50,15 @@ Do **not** use `small letter` / `medium letter` / `large letter` as tariff class
 
 ## Canonical phrases
 
+### Provider dates
+
+- `Given the reference instant is "<instant>"`
+- `Given the process zone is "<zone>"`
+- `When the provider date of "<instant>" in "<zone>" is read`
+- `Then the provider date is "<date>"`
+- `Then the resolved amount is <amount>`
+- `Then the resolution is rejected`
+
 ### Resolution setup
 
 - `Given provider is "<provider>"`

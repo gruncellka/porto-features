@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **`sdk/core/clock.feature`:** provider dates, process zone, and tariff transitions, including product start and end, stable product ids, and Zurich midnight.
+
 ## [0.6.0] - 2026-11-04
 
 ### Added
