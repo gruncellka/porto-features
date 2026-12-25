@@ -9,6 +9,7 @@ Feature: Pricing
     Given provider is "deutschepost"
     And I have a Porto SDK client initialized
     And I have access to porto-data
+    And the reference instant is "2026-12-31T12:00:00Z"
 
   Scenario: Get price for domestic 20 g
     Given I want to send a letter to country "DE"

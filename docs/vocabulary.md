@@ -50,6 +50,16 @@ Do **not** use `small letter` / `medium letter` / `large letter` as tariff class
 
 ## Canonical phrases
 
+### Provider dates
+
+- `Given the reference instant is "<instant>"`
+- `Given the catalog product is live`
+- `Given the process zone is "<zone>"`
+- `When the provider date of "<instant>" in "<zone>" is read`
+- `Then the provider date is "<date>"`
+- `Then the resolved amount is <amount>`
+- `Then the resolution is rejected`
+
 ### Resolution setup
 
 - `Given provider is "<provider>"`
@@ -88,6 +98,12 @@ Shared/core BDD lists public surfaces only:
 - `When I inspect envelopes data`
 - `When I inspect the provider registry`
 - `When I list product options`
+- `When I list catalog products for country "<country_code>"`
+- `When I match envelope "<envelope_id>" to product "<product_id>"`
+- `Then catalog products should include "<id>"`
+- `Then catalog products should not include "<id>"`
+- `Then the resolved Porto should not include service id "<id>"`
+- `Then the match kind should be "<kind>"`
 - `When I look up country code 3 for "<country_code>"` → `Then the country code 3 should be "<country_code_3>"`
 
 Provider-native product ids belong in `providers/<id>/` features, not in shared catalog dumps.
