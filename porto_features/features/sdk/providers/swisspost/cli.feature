@@ -28,6 +28,7 @@ Feature: Swiss Post CLI catalog
     And the zones array should contain zone with id "world"
 
   Scenario: [swisspost] List available services
+    Given the reference instant is "2026-12-31T12:00:00Z"
     When I call CLI data services command
     Then the result should have array "services"
     And the services array should contain service with id "a_mail_plus"

@@ -7,6 +7,12 @@
 - **`sdk/core/clock.feature`:** provider dates, process zone, and tariff transitions, including product start and end, stable product ids, and Zurich midnight.
 - **`sdk/core/catalog.feature`:** live `products()` rows, dated Midibrief membership, and public envelope `match`.
 
+### Changed
+
+- Dated Deutsche Post resolve, price, and option facts pin `the reference instant` so they stay valid after 2027-01-01.
+- Swiss CLI service inventory pins the last 2026 day while `zuschlag_dicke` is live.
+- Internetmarke `@heavy` `mark_order` skips a catalog product that is not live on the provider date.
+
 ## [0.6.0] - 2026-11-04
 
 ### Added

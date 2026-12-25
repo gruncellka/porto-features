@@ -53,6 +53,7 @@ Do **not** use `small letter` / `medium letter` / `large letter` as tariff class
 ### Provider dates
 
 - `Given the reference instant is "<instant>"`
+- `Given the catalog product is live`
 - `Given the process zone is "<zone>"`
 - `When the provider date of "<instant>" in "<zone>" is read`
 - `Then the provider date is "<date>"`

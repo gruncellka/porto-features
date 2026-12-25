@@ -28,6 +28,7 @@ Feature: Internetmarke adapter mark purchases
     And zone id is "<zone_id>"
     And I want to send a letter to country "<country_code>"
     And the letter weight is <weight> grams
+    And the catalog product is live
     And service ids are "<service_ids>"
     And valid destination address for country "<country_code>"
     And valid origin address
