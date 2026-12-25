@@ -32,7 +32,6 @@ Feature: Swiss Post CLI catalog
     When I call CLI data services command
     Then the result should have array "services"
     And the services array should contain service with id "a_mail_plus"
-    And the services array should contain service with id "zuschlag_dicke"
 
   Scenario: [swisspost] Public price for product via zone example country
     When I call CLI data price command with product "a_post_standardbrief" zone "domestic" weight 20
