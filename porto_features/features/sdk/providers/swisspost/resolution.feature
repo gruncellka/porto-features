@@ -32,3 +32,21 @@ Feature: Swiss Post resolution
     And delivery preference is "economy"
     When I resolve the letter
     Then I should get product with id "b_post_standardbrief"
+
+  Scenario: Thick domestic letter attaches the thickness surcharge
+    Given the reference instant is "2026-06-01T12:00:00Z"
+    And I want to send a letter to country "CH"
+    And the letter weight is 20 grams
+    And product id is "a_post_standardbrief"
+    And the letter thickness is 25 mm
+    When I resolve the letter
+    Then the resolved Porto should include service id "zuschlag_dicke"
+
+  Scenario: Thickness surcharge ends on the successor day
+    Given the reference instant is "2027-01-01T12:00:00Z"
+    And I want to send a letter to country "CH"
+    And the letter weight is 20 grams
+    And product id is "a_post_standardbrief"
+    And the letter thickness is 25 mm
+    When I resolve the letter
+    Then the resolution is rejected

@@ -5,6 +5,7 @@
 ### Added
 
 - **`sdk/core/clock.feature`:** provider dates, process zone, and tariff transitions, including product start and end, stable product ids, and Zurich midnight.
+- **`sdk/core/catalog.feature`:** live `products()` rows, dated Midibrief membership, and public envelope `match`.
 
 ## [0.6.0] - 2026-11-04
 

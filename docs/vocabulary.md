@@ -97,6 +97,13 @@ Shared/core BDD lists public surfaces only:
 - `When I inspect envelopes data`
 - `When I inspect the provider registry`
 - `When I list product options`
+- `When I list catalog products for country "<country_code>"`
+- `When I match envelope "<envelope_id>" to product "<product_id>"`
+- `Then catalog products should include "<id>"`
+- `Then catalog products should not include "<id>"`
+- `Then catalog product "<id>" should have format length max <n>`
+- `Then the match kind should be "<kind>"`
+- `Given the letter thickness is <n> mm`
 - `When I look up country code 3 for "<country_code>"` → `Then the country code 3 should be "<country_code_3>"`
 
 Provider-native product ids belong in `providers/<id>/` features, not in shared catalog dumps.
