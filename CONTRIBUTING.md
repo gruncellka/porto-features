@@ -64,6 +64,7 @@ Do not hand-edit generated Example tables on adapter Features.
 2. Run validation leaves locally (`make features`, `make fixtures`, `make errors`, `make format`, `make lint`, `make types`, `make test`) or rely on pre-commit + CI.
 3. Note behavior changes under `CHANGELOG.md` → `[Unreleased]`.
 4. Commit (pre-commit runs automatically). Subject prefer ≤50 characters, hard max 72. Optional body after a blank line, wrap at 72. `.githooks/commit-msg` rejects a subject or body line over 72, a body that does not follow a blank line, and a trailing period. Re-run `make install-hooks` once so an existing clone picks up that hook.
+5. Open the pull request into `dev`. When `dev` is green, fast-forward `main` to that SHA.
 
 CI runs parallel leaf jobs (`features`, `fixtures`, `errors`, `format`, `lint`, `types`, `test`) and aggregates in `validate` — require **`validate`** for branch protection.
 
@@ -85,10 +86,10 @@ CI runs parallel leaf jobs (`features`, `fixtures`, `errors`, `format`, `lint`, 
 
 ## Releases
 
-`main` is the integration branch. Packages: npm `@gruncellka/porto-features` · PyPI `gruncellka-porto-features`.
+PRs land on `dev`. Fast-forward `main` to `dev` when `dev` is green. Packages: npm `@gruncellka/porto-features` · PyPI `gruncellka-porto-features`.
 
-1. Integrate on `main`; accumulate `[Unreleased]` in `CHANGELOG.md`.
-2. Cut `release/X.Y.Z` from stable `main`.
+1. Integrate on `dev`; accumulate `[Unreleased]` in `CHANGELOG.md`.
+2. Fast-forward `main` to `dev`, then cut `release/X.Y.Z` from stable `main`.
 3. On the release branch: dated changelog section; `bump2version` (`tag = False`); run validation leaves through `make test`.
 4. Tag `vX.Y.Z` manually; push branch and tag. Tag push triggers `.github/workflows/publish.yml`.
-5. Merge the release branch back to `main`.
+5. Merge the release branch back to `main`, then fast-forward `dev` to `main`.
