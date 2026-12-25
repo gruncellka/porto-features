@@ -42,6 +42,16 @@ Feature: Swiss Post resolution
     When I resolve the letter
     Then the resolved Porto should include service id "zuschlag_dicke"
 
+  Scenario: Omitted thickness still resolves and informs the bound
+    Given the reference instant is "2026-06-01T12:00:00Z"
+    And I want to send a letter to country "CH"
+    And the letter weight is 20 grams
+    And product id is "a_post_standardbrief"
+    When I resolve the letter
+    Then the resolution should be valid
+    And the resolved Porto should have format thickness max 50
+    And the resolved Porto should not include service id "zuschlag_dicke"
+
   Scenario: Thickness surcharge ends on the successor day
     Given the reference instant is "2027-01-01T12:00:00Z"
     And I want to send a letter to country "CH"
@@ -50,3 +60,13 @@ Feature: Swiss Post resolution
     And the letter thickness is 25 mm
     When I resolve the letter
     Then the resolution is rejected
+
+  Scenario: Omitted thickness on the successor day still informs the bound
+    Given the reference instant is "2027-01-01T12:00:00Z"
+    And I want to send a letter to country "CH"
+    And the letter weight is 20 grams
+    And product id is "a_post_standardbrief"
+    When I resolve the letter
+    Then the resolution should be valid
+    And the resolved Porto should have format thickness max 20
+    And the resolved Porto should not include service id "zuschlag_dicke"

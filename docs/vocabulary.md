@@ -102,7 +102,9 @@ Shared/core BDD lists public surfaces only:
 - `When I match envelope "<envelope_id>" to product "<product_id>"`
 - `Then catalog products should include "<id>"`
 - `Then catalog products should not include "<id>"`
-- `Then catalog product "<id>" should have format length max <n>`
+- `Then catalog product "<id>" should have format thickness max <n>`
+- `Then the resolved Porto should have format thickness max <n>`
+- `Then the resolved Porto should not include service id "<id>"`
 - `Then the match kind should be "<kind>"`
 - `Given the letter thickness is <n> mm`
 - `When I look up country code 3 for "<country_code>"` → `Then the country code 3 should be "<country_code_3>"`

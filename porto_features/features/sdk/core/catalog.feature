@@ -21,7 +21,7 @@ Feature: Catalog products and envelope match
     And the reference instant is "2027-01-01T12:00:00Z"
     When I list catalog products for country "FR"
     Then catalog products should include "midibrief"
-    And catalog product "midibrief" should have format length max 381
+    And catalog product "midibrief" should have format thickness max 20
 
   Scenario: Envelope match is a public catalog fact
     Given provider is "deutschepost"

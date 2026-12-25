@@ -125,3 +125,37 @@ Feature: Deutsche Post resolution
     And delivery hint span should be "between"
     And delivery hint days max should be 2
     And delivery hint weekdays should be "mon_sat"
+
+  Scenario: Omitted thickness still resolves and informs the bound
+    Given I want to send a letter to country "DE"
+    And the letter weight is 20 grams
+    When I resolve the letter
+    Then I should get product with id "standardbrief"
+    And the resolution should be valid
+    And the resolved Porto should have format thickness max 5
+
+  Scenario: Supplied thickness that fits keeps the product
+    Given I want to send a letter to country "DE"
+    And the letter weight is 20 grams
+    And the letter thickness is 5 mm
+    When I resolve the letter
+    Then I should get product with id "standardbrief"
+    And the resolution should be valid
+    And the resolved Porto should have format thickness max 5
+
+  Scenario: Supplied thickness that misses the weight-tier product is rejected
+    Given I want to send a letter to country "DE"
+    And the letter weight is 20 grams
+    And the letter thickness is 6 mm
+    When I resolve the letter
+    Then the resolution is rejected
+    And I should get Porto error code "PORTO_PRODUCT_NOT_FOUND"
+
+  Scenario: Pinned product rejects supplied thickness that misses
+    Given I want to send a letter to country "DE"
+    And the letter weight is 20 grams
+    And product id is "standardbrief"
+    And the letter thickness is 6 mm
+    When I resolve the letter
+    Then the resolution is rejected
+    And I should get Porto error code "PORTO_PRODUCT_NOT_FOUND"

@@ -18,6 +18,7 @@ Feature: Public resolution contract
     And the resolved amount should be a positive number
     And the resolved currency is present
     And the resolved Porto should include a restrictions result
+    And the resolved Porto should have format thickness max 5
 
   Scenario: Quoted amount equals resolved amount
     Given I want to send a letter to country "DE"
