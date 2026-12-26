@@ -18,17 +18,17 @@ Feature: Provider dates
     When the provider date of "2026-07-15T22:30:00Z" in "Europe/Berlin" is read
     Then the provider date is "2026-07-16"
 
-  Scenario Outline: Deutsche Post at one instant ignores the process zone
+  Scenario Outline: Deutsche Post at one instant ignores the system timezone
     Given provider is "deutschepost"
     And the reference instant is "2026-06-15T12:00:00Z"
-    And the process zone is "<process_zone>"
+    And the system timezone is "<system_timezone>"
     And I want to send a letter to country "DE"
     And the letter weight is 20 grams
     When I resolve the letter
     Then the resolved amount is 95
 
     Examples:
-      | process_zone     |
+      | system_timezone  |
       | UTC              |
       | Europe/Berlin    |
       | America/New_York |

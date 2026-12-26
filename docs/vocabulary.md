@@ -54,7 +54,7 @@ Do **not** use `small letter` / `medium letter` / `large letter` as tariff class
 
 - `Given the reference instant is "<instant>"`
 - `Given the catalog product is live`
-- `Given the process zone is "<zone>"`
+- `Given the system timezone is "<timezone>"`
 - `When the provider date of "<instant>" in "<zone>" is read`
 - `Then the provider date is "<date>"`
 - `Then the resolved amount is <amount>`

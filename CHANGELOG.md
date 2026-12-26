@@ -4,7 +4,7 @@
 
 ### Added
 
-- **`sdk/core/clock.feature`:** provider dates, process zone, and tariff transitions, including product start and end, stable product ids, and Zurich midnight.
+- **`sdk/core/clock.feature`:** provider dates, system timezone, and tariff transitions, including product start and end, stable product ids, and Zurich midnight.
 - **`sdk/core/catalog.feature`:** live `products()` rows, dated Midibrief membership, and public envelope `match`.
 - Thickness resolve, surcharge, and fail-closed `kind: thickness` scenarios leave the SDK features.
 - Unpinned Deutsche Post international 100 g resolve is ambiguous on 2027-01-01.
