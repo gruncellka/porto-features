@@ -11,14 +11,14 @@ Feature: Catalog products and envelope match
 
   Scenario: Catalog products hide Midibrief before the successor day
     Given provider is "deutschepost"
-    And the reference instant is "2026-12-31T12:00:00Z"
+    And the as-of instant is "2026-12-31T12:00:00Z"
     When I list catalog products for country "FR"
     Then catalog products should include "grossbrief"
     And catalog products should not include "midibrief"
 
   Scenario: Catalog products show Midibrief on the successor day
     Given provider is "deutschepost"
-    And the reference instant is "2027-01-01T12:00:00Z"
+    And the as-of instant is "2027-01-01T12:00:00Z"
     When I list catalog products for country "FR"
     Then catalog products should include "midibrief"
 

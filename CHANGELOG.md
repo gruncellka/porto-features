@@ -11,7 +11,7 @@
 
 ### Changed
 
-- Dated Deutsche Post resolve, price, and option facts pin `the reference instant` so they stay valid after 2027-01-01.
+- Dated Deutsche Post resolve, price, and option facts pin `the as-of instant` so they stay valid after 2027-01-01.
 - Swiss CLI service inventory pins the last 2026 day.
 - Internetmarke `@heavy` `mark_order` skips a catalog product that is not live on the provider date.
 

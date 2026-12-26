@@ -52,7 +52,7 @@ Do **not** use `small letter` / `medium letter` / `large letter` as tariff class
 
 ### Provider dates
 
-- `Given the reference instant is "<instant>"`
+- `Given the as-of instant is "<instant>"`
 - `Given the catalog product is live`
 - `Given the system timezone is "<timezone>"`
 - `When the provider date of "<instant>" in "<zone>" is read`
