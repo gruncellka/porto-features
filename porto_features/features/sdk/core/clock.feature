@@ -117,6 +117,15 @@ Feature: Provider dates
     Then I should get product with id "grossbrief"
     And the resolved amount is 235
 
+  Scenario: Unpinned international 100 g is ambiguous on the successor day
+    Given provider is "deutschepost"
+    And the reference instant is "2027-01-01T12:00:00Z"
+    And I want to send a letter to country "FR"
+    And the letter weight is 100 grams
+    When I resolve the letter
+    Then the resolution is rejected
+    And I should get Porto error code "PORTO_PRODUCT_AMBIGUOUS"
+
   Scenario: A pinned Midibrief starts on the first successor day
     Given provider is "deutschepost"
     And the reference instant is "2026-12-31T12:00:00Z"

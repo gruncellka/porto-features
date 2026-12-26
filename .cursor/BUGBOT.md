@@ -17,11 +17,12 @@ Scope: **this repository only**. Agent rules: [features.mdc](rules/features.mdc)
 11. **Non-canonical Gherkin** (`shipping`/`shipment`, `When I check restrictions`, `When I prepare a mark order`, …) — see `docs/vocabulary.md`.
 12. **Address fixtures use `city`** — field is `locality` (UPU / porto-data forms).
 13. **Status contract drift** — `@status` values must exist in `statuses.json`; provider-native event codes belong in SDK adapters, not the core feature.
+14. **Thickness resolve / surcharge / `kind: thickness`** — catalog no longer carries those facts. Keep fail-closed coverage on a remaining unused kind only if a scenario still needs it.
 
 ## Non-blocking
 
-14. Feature/fixture change may need validator update (`scripts/validate_*.py`).
-15. Fixture broader than scenario needs.
-16. Scenario readability regression.
-17. Behavior-spec change without `CHANGELOG.md`.
-18. Untracked `TODO`/`FIXME` without issue ref.
+15. Feature/fixture change may need validator update (`scripts/validate_*.py`).
+16. Fixture broader than scenario needs.
+17. Scenario readability regression.
+18. Behavior-spec change without `CHANGELOG.md`.
+19. Untracked `TODO`/`FIXME` without issue ref.

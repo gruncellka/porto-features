@@ -67,11 +67,3 @@ Feature: Public resolution contract
     When I resolve the letter
     Then the resolution should be invalid
     And I should get Porto error code "PORTO_SERVICE_AMBIGUOUS"
-
-  Scenario: Unsupported service kind fails closed
-    Given I want to send a letter to country "DE"
-    And the letter weight is 20 grams
-    And service kind is "thickness"
-    When I resolve the letter
-    Then the resolution should be invalid
-    And I should get Porto error code "PORTO_SERVICE_UNSUPPORTED"

@@ -14,7 +14,7 @@ porto-data (facts) → porto-features (BDD contracts)
 ```
 
 1. Gherkin is implementation-agnostic (no class/module names).
-2. Given/When letter input = weight (+ optional envelope or product id); service input = `kind`; Then may assert catalog `id` or feature `kind`.
+2. Given/When letter input = weight (+ optional envelope or product id or reference instant); service input = `kind`; Then may assert catalog `id` or feature `kind`.
 3. No step definitions or runner glue in this repo.
 4. Published only: `porto_features/errors.json`, `statuses.json`, `features/`, `fixtures/`. No `contracts/` or package `matrix/`.
 5. Feature tags: `@sdk` or `@adapters`; scope `@core` or `@provider:{id}` (never `@operator:`); paid: `@canary` / `@heavy` (never `@full` / `@release`). All tags lowercase.

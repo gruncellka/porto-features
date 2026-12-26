@@ -43,3 +43,4 @@ Do not hand-edit generated Example tables on adapter Features.
 - Ship `contracts/` or `porto_features/matrix/` in this package
 - Add `mark_simulate` / `stamp_generation` / CLI stamp-simulate scenarios
 - Use `@operator:` (use `@provider:{id}`) or address field `city` (use `locality`)
+- Restore thickness resolve, surcharge, or `kind: thickness` scenarios
